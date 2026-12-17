@@ -1,0 +1,3 @@
+# Prompt v1
+Extract service, intent, budget, timeline, location, confidence, opt_out, sensitive_flag,
+human_requested, summary and missing_information. Return JSON only. Do not invent facts.

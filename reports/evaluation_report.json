@@ -1,0 +1,185 @@
+{
+  "dataset_size": 36,
+  "class_order": [
+    "Hot",
+    "Warm",
+    "Cold"
+  ],
+  "evaluation_note": "Synthetic labelled dataset. Both scoring policies use the same heuristic extraction; this comparison isolates the scoring-policy change and is not production accuracy.",
+  "baseline_scoring": {
+    "accuracy": 0.8333333333333334,
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        6
+      ],
+      [
+        0,
+        0,
+        14
+      ]
+    ],
+    "classification_report": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 12.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1-score": 0.5714285714285714,
+        "support": 10.0
+      },
+      "Cold": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1-score": 0.8235294117647058,
+        "support": 14.0
+      },
+      "accuracy": 0.8333333333333334,
+      "macro avg": {
+        "precision": 0.9,
+        "recall": 0.7999999999999999,
+        "f1-score": 0.7983193277310924,
+        "support": 36.0
+      },
+      "weighted avg": {
+        "precision": 0.8833333333333333,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8123249299719889,
+        "support": 36.0
+      }
+    },
+    "errors": [
+      {
+        "id": "SYN-013",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Researching."
+      },
+      {
+        "id": "SYN-016",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "General interest."
+      },
+      {
+        "id": "SYN-019",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Pricing inquiry."
+      },
+      {
+        "id": "SYN-020",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Exploring service."
+      },
+      {
+        "id": "SYN-021",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Quote request."
+      },
+      {
+        "id": "SYN-022",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Interest and timeline."
+      }
+    ]
+  },
+  "improved_scoring": {
+    "accuracy": 0.8611111111111112,
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        5
+      ],
+      [
+        0,
+        0,
+        14
+      ]
+    ],
+    "classification_report": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 12.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 10.0
+      },
+      "Cold": {
+        "precision": 0.7368421052631579,
+        "recall": 1.0,
+        "f1-score": 0.8484848484848485,
+        "support": 14.0
+      },
+      "accuracy": 0.8611111111111112,
+      "macro avg": {
+        "precision": 0.912280701754386,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8383838383838383,
+        "support": 36.0
+      },
+      "weighted avg": {
+        "precision": 0.8976608187134504,
+        "recall": 0.8611111111111112,
+        "f1-score": 0.8484848484848484,
+        "support": 36.0
+      }
+    },
+    "errors": [
+      {
+        "id": "SYN-013",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Researching."
+      },
+      {
+        "id": "SYN-015",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Exploration and budget."
+      },
+      {
+        "id": "SYN-016",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "General interest."
+      },
+      {
+        "id": "SYN-018",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Research with budget."
+      },
+      {
+        "id": "SYN-020",
+        "expected": "Warm",
+        "predicted": "Cold",
+        "note": "Exploring service."
+      }
+    ]
+  }
+}

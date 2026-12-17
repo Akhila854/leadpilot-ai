@@ -1,0 +1,20 @@
+flowchart TD
+ A[Instagram webhook] --> C[Normalize payload]
+ B[Website form webhook] --> C
+ C --> D[LangGraph extraction]
+ D --> E[Pydantic validation]
+ E --> F[Deterministic scoring]
+ F --> G{Guardrail routing}
+ G -->|Opt-out| H[Suppress contact]
+ G -->|Sensitive / human / low confidence| I[Human review]
+ G -->|Hot + consent| J[Simulated booking task]
+ G -->|Warm + consent| K[Follow-up draft]
+ G -->|Cold + consent| L[Nurture queue]
+ G -->|No consent| M[No contact]
+ H --> N[(SQLite CRM + audit events)]
+ I --> N
+ J --> N
+ K --> N
+ L --> N
+ M --> N
+ N --> O[Streamlit dashboard + evaluation]
