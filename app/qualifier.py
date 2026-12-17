@@ -80,6 +80,21 @@ async def qualify(lead: LeadInput, prompt_version="v2"):
             obj = json.loads(r.json()["choices"][0]["message"]["content"])
             obj["budget"] = obj.get("budget") if obj.get("budget") is not None else lead.budget
             obj["timeline"] = obj.get("timeline") or lead.timeline
+            # Normalise common LLM label variations to the canonical schema.
+            intent_aliases = {
+            "request_quote": "requesting_quote",
+            "quote": "requesting_quote",
+            "ready_to_purchase": "ready_to_buy",
+            "buying": "ready_to_buy",
+            "research": "researching",
+            "other": "general",
+            }
+
+            if isinstance(obj.get("intent"), str):
+                obj["intent"] = intent_aliases.get(
+                    obj["intent"].strip().lower(),
+                    obj["intent"].strip().lower()
+                )
             model_q = Qualification.model_validate(obj)
 
             # Safety flags detected locally must never be cleared by the LLM.
