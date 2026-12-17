@@ -20,10 +20,26 @@ Hot/Warm/Cold scoring; consent and safety overrides; FastAPI; Streamlit; synthet
 No production Meta integration, real email/SMS, real appointment booking, payment processing,
 or autonomous handling of legal/complaint cases.
 
+
 ## Success measures
-Both webhook formats work; invalid data is rejected; repeat contacts are deduplicated;
-opt-outs never trigger outreach; sensitive/human requests pause automation; every score
-has component-level explanations; evaluation includes class metrics and failure cases.
+
+### Assignment acceptance criteria
+- Both Instagram-style and website-style webhook payloads are accepted and normalized.
+- Invalid structured extraction is rejected or handled through the local fallback.
+- Repeat contacts are deduplicated without creating additional CRM records.
+- Previously recorded opt-outs remain suppressed across subsequent interactions.
+- Sensitive requests, human requests and low-confidence cases are routed for human review.
+- No outbound action is triggered without consent.
+- Every lead receives an explainable Hot/Warm/Cold score.
+- Evaluation covers at least 30 labelled synthetic leads, with class-level metrics, confusion matrices and failure analysis.
+
+### Proposed production targets (not yet validated)
+- At least 95% Hot-lead recall on a representative, human-labelled validation dataset.
+- 100% opt-out suppression across the safety regression test suite.
+- At least 99% successful deduplication across repeated-identity test cases.
+- Median processing latency below 5 seconds when using local fallback; measure LLM-enabled latency separately.
+- Track human-review acceptance and follow-up conversion rates after production integration.
+
 
 ## Risks and mitigations
 LLM hallucination: Pydantic validation and fallback. Prompt injection: treat messages as

@@ -4,7 +4,6 @@ from .schemas import LeadInput
 from .qualifier import qualify
 from .scoring import score_lead
 from .actions import route_action
-from .db import save_lead
 from .db import save_lead, has_opted_out
 
 
